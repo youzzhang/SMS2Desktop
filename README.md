@@ -25,6 +25,18 @@ Windows：双击 `install.bat`。
 
 需要调试时，请在 Terminal 中进入本目录后执行 `./start.command`。
 
+从 GitHub 下载后，macOS 首次运行可能要求确认来源；右键点击
+`SMS2Desktop.app`，选择“打开”并确认即可。应用包已包含运行脚本和默认配置，
+即使 macOS 使用 App Translocation 隔离运行，也不会依赖应用包外的项目文件。
+
+修改 `sms2desktop.py`、`config.json` 或 `app_launcher.c` 后，提交前执行：
+
+```bash
+./build_app.command
+```
+
+该命令会同步应用包资源、生成 Intel/Apple Silicon 通用启动器并重新签名。
+
 ## 配置
 
 编辑 `config.json`：

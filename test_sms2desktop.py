@@ -9,6 +9,23 @@ from tempfile import TemporaryDirectory
 import sms2desktop
 
 
+PROJECT_ROOT = Path(__file__).resolve().parent
+
+
+class MacAppBundleTests(unittest.TestCase):
+    def test_runtime_resources_are_bundled_and_current(self) -> None:
+        resources = PROJECT_ROOT / "SMS2Desktop.app" / "Contents" / "Resources"
+        for filename in ("sms2desktop.py", "config.json"):
+            source = PROJECT_ROOT / filename
+            bundled = resources / filename
+            self.assertTrue(bundled.is_file(), f"missing app resource: {bundled}")
+            self.assertEqual(
+                bundled.read_bytes(),
+                source.read_bytes(),
+                f"stale app resource: {bundled}; run ./build_app.command",
+            )
+
+
 class ConfigTests(unittest.TestCase):
     def test_loads_default_shape(self) -> None:
         with TemporaryDirectory() as directory:

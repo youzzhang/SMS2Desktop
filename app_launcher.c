@@ -112,7 +112,11 @@ int main(int argc, char **argv) {
         if (!child_path(contents_dir, "Resources", resources_dir, sizeof(resources_dir)) ||
             !child_path(resources_dir, "sms2desktop.py", script_path, sizeof(script_path))) {
             fprintf(stderr, "SMS2Desktop: sms2desktop.py not found\n");
-            return 1;
+            return 2;
+        }
+        if (!readable_file(script_path)) {
+            fprintf(stderr, "SMS2Desktop: bundled sms2desktop.py not found\n");
+            return 2;
         }
     }
 
@@ -125,7 +129,11 @@ int main(int argc, char **argv) {
         if (!child_path(contents_dir, "Resources", resources_dir, sizeof(resources_dir)) ||
             !child_path(resources_dir, "config.json", config_path, sizeof(config_path))) {
             fprintf(stderr, "SMS2Desktop: config.json not found\n");
-            return 1;
+            return 2;
+        }
+        if (!readable_file(config_path)) {
+            fprintf(stderr, "SMS2Desktop: bundled config.json not found\n");
+            return 2;
         }
     }
 

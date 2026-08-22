@@ -3,9 +3,33 @@
 <plist version="1.0">
 <dict>
 	<key>files</key>
-	<dict/>
+	<dict>
+		<key>Resources/config.json</key>
+		<data>
+		6Tb7uYvpKAG5i7UWu128igtqMok=
+		</data>
+		<key>Resources/sms2desktop.py</key>
+		<data>
+		TkxAGmKc1WuLEOXEgskEJxRFIPY=
+		</data>
+	</dict>
 	<key>files2</key>
-	<dict/>
+	<dict>
+		<key>Resources/config.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			I0OQIjckWZfhI5KadeRwX0pzpeHoVgKcSwW+nP0gnJU=
+			</data>
+		</dict>
+		<key>Resources/sms2desktop.py</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			uU9JIWceavFx32h9jpPqV0G+MxeoMeQN4vUIEqEWZ/4=
+			</data>
+		</dict>
+	</dict>
 	<key>rules</key>
 	<dict>
 		<key>^Resources/</key>
