@@ -1,0 +1,6 @@
+# SMS2Desktop has no third-party Python packages.
+#
+# Tkinter is required for the notification cards, but it is part of the
+# Python distribution on Windows and an OS/Homebrew component on macOS.
+# It is intentionally not listed here because pip cannot install Tkinter
+# reliably on either platform.
